@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百人一首ゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>🎴 百人一首ゲーム</h1>
+            <div id="game-info">
+                <div>🏆 獲得枚数: <span id="card-count">0</span>枚</div>
+            </div>
+        </header>
+
+        <div id="mode-select">
+            <h2>モードを選択</h2>
+            <div id="mode-buttons">
+                <button onclick="setMode('classic')">🎴 古典百人一首</button>
+                <button onclick="setMode('aws')">AWS百人一首</button>
+            </div>
+        </div>
+
+        <div id="genre-select" style="display: none;">
+            <h2>AWSサービスジャンルを選択</h2>
+            <div id="genre-buttons">
+                <button onclick="setGenre('compute')">🖥️ Compute</button>
+                <button onclick="setGenre('database')">📊 Database</button>
+                <button onclick="setGenre('machine-learning')">🤖 Machine Learning</button>
+                <button onclick="setGenre('storage')">🗄️ Storage</button>
+                <button onclick="setGenre('integration')">🔗 Application Integration</button>
+                <button onclick="setGenre('networking')">🌐 Networking & Content Delivery</button>
+            </div>
+        </div>
+
+        <div id="difficulty-select" style="display: none;">
+            <h2>難易度を選択</h2>
+            <div id="difficulty-buttons">
+                <button onclick="startGame('easy')">簡単</button>
+                <button onclick="startGame('normal')">普通</button>
+                <button onclick="startGame('hard')">難しい</button>
+            </div>
+        </div>
+
+        <div id="game-area" style="display: none;">
+            <div id="reading-area">
+                <div id="reader-character">🤖</div>
+                <div id="poem-display">
+                    <div id="upper-verse"></div>
+                    <div id="lower-verse"></div>
+                </div>
+                <button id="read-button" onclick="readPoem()">🗣️ 音声読み上げ</button>
+            </div>
+
+            <div id="cards-area">
+                <div id="torifuda-container"></div>
+            </div>
+
+            <div id="status">
+                <div id="message"></div>
+                <div id="penalty" style="display: none;">お手つき！1回休み</div>
+            </div>
+
+            <div id="game-controls">
+                <button onclick="nextRound()">次の句</button>
+                <button onclick="resetGame()">リセット</button>
+            </div>
+        </div>
+
+        <div id="inventory" style="display: none;">
+            <h3>🏆 獲得した札</h3>
+            <div id="card-display"></div>
+            <div id="top-button-container">
+                <button onclick="goToTop()" id="top-button">🏠 トップに戻る</button>
+            </div>
+        </div>
+
+        <!-- サービス解説ポップアップ -->
+        <div id="service-popup" style="display: none;">
+            <div id="popup-content">
+                <div id="popup-header">
+                    <h3 id="service-name"></h3>
+                    <button id="close-popup">×</button>
+                </div>
+                <div id="service-description"></div>
+                <div id="service-features"></div>
+                <button id="continue-button">続ける</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="hyakunin-isshu.js"></script>
+    <script src="aws-hyakunin-isshu.js"></script>
+    <script src="aws-services-list.js"></script>
+    <script src="complete-aws-hyakunin-isshu.js"></script>
+    <script src="all-aws-services-manual.js"></script>
+    <script src="aws-bedrock-generator.js"></script>
+    <script src="nova-icon-generator.js"></script>
+    <script src="service-descriptions.js"></script>
+    <script src="karuta-placement.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
